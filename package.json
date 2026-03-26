@@ -1,0 +1,22 @@
+{
+  "name": "gtm-backend-cloud",
+  "version": "1.0.0",
+  "description": "Backend cloud para consumo via template Sankhya ERP",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "axios": "^1.13.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^5.2.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "GTM",
+  "license": "ISC"
+}
