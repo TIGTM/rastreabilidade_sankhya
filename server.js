@@ -72,6 +72,61 @@ app.get('/api/rastreabilidade', async (req, res) => {
     }
 });
 
+// ─── GET /api/consumo-mp ─────────────────────────────────────────────────────
+// Retorna consumo de matéria-prima por período e código(s) de produto.
+// Query params: inicio (YYYYMMDD), fim (YYYYMMDD), codprods (ex: "391,392")
+app.get('/api/consumo-mp', async (req, res) => {
+    try {
+        const { inicio, fim, codprods } = req.query;
+
+        if (!inicio || !fim) {
+            return res.status(400).json({ error: 'Parâmetros obrigatórios: inicio, fim' });
+        }
+        if (!codprods) {
+            return res.status(400).json({ error: 'Parâmetro obrigatório: codprods (ex: 391 ou 391,392,393)' });
+        }
+
+        // Valida que todos os valores são inteiros (evita SQL injection)
+        const codList = codprods.split(',').map(s => s.trim());
+        if (codList.some(c => !/^\d+$/.test(c))) {
+            return res.status(400).json({ error: 'codprods deve conter apenas números inteiros separados por vírgula' });
+        }
+
+        const dtIni = String(inicio).replace(/\D/g, '');
+        const dtFim = String(fim).replace(/\D/g, '');
+        if (!/^\d{8}$/.test(dtIni) || !/^\d{8}$/.test(dtFim)) {
+            return res.status(400).json({ error: 'Datas devem estar no formato YYYYMMDD' });
+        }
+
+        const sql = `
+            SELECT
+                C.IDIPROC                   AS NRO_OP,
+                PR2.NROLOTE                 AS LOTE_OP,
+                I.CODPROD                   AS COD_MP,
+                PRmp.DESCRPROD              AS MATERIA_PRIMA,
+                MIN(C.DTNEG)                AS PRIMEIRA_BAIXA,
+                MAX(C.DTNEG)                AS ULTIMA_BAIXA,
+                COUNT(DISTINCT C.NUNOTA)    AS APONTAMENTOS,
+                SUM(I.QTDNEG)               AS TOTAL_KG
+            FROM TGFCAB C
+            INNER JOIN TGFITE I      ON I.NUNOTA     = C.NUNOTA
+            INNER JOIN TGFPRO PRmp   ON PRmp.CODPROD = I.CODPROD
+            LEFT  JOIN TPRIPROC PR2  ON PR2.IDIPROC  = C.IDIPROC
+            WHERE C.DTNEG BETWEEN '${dtIni}' AND '${dtFim}'
+            AND I.CODPROD IN (${codList.join(',')})
+            AND C.CODTIPOPER = 800
+            GROUP BY C.IDIPROC, PR2.NROLOTE, I.CODPROD, PRmp.DESCRPROD
+            ORDER BY I.CODPROD, C.IDIPROC
+        `;
+
+        const r = await executarSQL(sql);
+        res.json(r.registros || []);
+    } catch (error) {
+        console.error('[consumo-mp] ERRO:', error.message);
+        res.status(500).json({ error: error.message });
+    }
+});
+
 // ─── Iniciar servidor ────────────────────────────────────────────────────────
 app.listen(port, () => {
     console.log(`\n╔════════════════════════════════════════════════╗`);
@@ -79,5 +134,6 @@ app.listen(port, () => {
     console.log(`╚════════════════════════════════════════════════╝\n`);
     console.log(`  Health:           http://localhost:${port}/health`);
     console.log(`  Processos:        http://localhost:${port}/api/processos`);
-    console.log(`  Rastreabilidade:  http://localhost:${port}/api/rastreabilidade\n`);
+    console.log(`  Rastreabilidade:  http://localhost:${port}/api/rastreabilidade`);
+    console.log(`  Consumo MP:       http://localhost:${port}/api/consumo-mp\n`);
 });
