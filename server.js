@@ -114,7 +114,7 @@ app.get('/api/consumo-mp', async (req, res) => {
             LEFT  JOIN TPRIPROC PR2  ON PR2.IDIPROC  = C.IDIPROC
             WHERE C.DTNEG BETWEEN '${dtIni}' AND '${dtFim}'
             AND I.CODPROD IN (${codList.join(',')})
-            AND C.CODTIPOPER = 800
+            AND C.CODTIPOPER IN (704, 705, 706)
             GROUP BY C.IDIPROC, PR2.NROLOTE, I.CODPROD, PRmp.DESCRPROD
             ORDER BY I.CODPROD, C.IDIPROC
         `;
