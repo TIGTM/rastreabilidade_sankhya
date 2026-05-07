@@ -1,0 +1,7 @@
+﻿OP;NUNOTA;NOTA;AD_CODPRODMP;AD_LOTEFOR;AD_QTDVINC;AD_ORIGEMVINC;RES_MOTIVO;OBS
+1154;;77875;377/346/351;103.26;;;AD_CODPRODMP multiplo/invalido | Sem dados para calcular AD_QTDVINC | AD_CODPRODMP nao resolvido | AD_QTDVINC nao resolvido;MOVIMENTAÇÃO MP E PA
+1152;;77333;346/345/354/377;098.26;;;AD_CODPRODMP multiplo/invalido | Sem dados para calcular AD_QTDVINC | AD_CODPRODMP nao resolvido | AD_QTDVINC nao resolvido;MOVIMENTAÇÃO MP E PA
+1169;;30535;622;112.26;;;Nao foi possivel calcular AD_QTDVINC automaticamente | AD_QTDVINC nao resolvido;MOVIMENTAÇÃO DE MP E PA
+1073;;5817/5818;581;080.26;;;NOTA multipla (5817/5818) requer desdobramento em 2 linhas | NUNOTA nao resolvida;ENTROU LOTE MISTURADO (079.26/080.26) MOVIMENTAÇÃO DE MP E PA
+1127;;58715872;581;099.26;;;NOTA multipla (5871/5872) requer desdobramento em 2 linhas | NUNOTA nao resolvida;MOVIMENTAÇÃO DE MP E PA
+1111;;58465849;581;091.26;;;NOTA multipla (5846/5849) requer desdobramento em 2 linhas | NUNOTA nao resolvida;MOVIMENTAÇÃO DE MP E PA

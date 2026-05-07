@@ -1,0 +1,15 @@
+TIPO;OP;NUNOTA_SUGERIDA;NUMNOTA_REF;AD_CODPRODMP;AD_LOTEFOR;QTD_SUGERIDA;CRITERIO
+DESDOBRAR_CODMP;1154;76931;77875;346;103.26;611,780;Usar consumo real da OP 1154 para o cod 346 (TOP 704/705/706/800)
+DESDOBRAR_CODMP;1154;76931;77875;351;103.26;71,860;Usar consumo real da OP 1154 para o cod 351 (TOP 704/705/706/800)
+DESDOBRAR_CODMP;1154;76931;77875;377;103.26;62,680;Usar consumo real da OP 1154 para o cod 377 (TOP 704/705/706/800)
+DESDOBRAR_CODMP;1152;76453;77333;345;098.26;57,880;Usar consumo real da OP 1152 para o cod 345 (TOP 704/705/706/800)
+DESDOBRAR_CODMP;1152;76453;77333;346;098.26;841,980;Usar consumo real da OP 1152 para o cod 346 (TOP 704/705/706/800)
+DESDOBRAR_CODMP;1152;76453;77333;354;098.26;65,520;Usar consumo real da OP 1152 para o cod 354 (TOP 704/705/706/800)
+DESDOBRAR_CODMP;1152;76453;77333;377;098.26;57,880;Usar consumo real da OP 1152 para o cod 377 (TOP 704/705/706/800)
+AJUSTE_MANUAL;1169;77554;30535;622;112.26;;Sem consumo de cod 622 na OP 1169; validar se cod MP esta correto ou se deve herdar de OP de origem
+DESDOBRAR_NOTA;1073;74647;5817;581;080.26;;Linha com nota multipla; definir regra de rateio de AD_QTDVINC para 5817 e 5818
+DESDOBRAR_NOTA;1073;74565;5818;581;080.26;;Linha com nota multipla; definir regra de rateio de AD_QTDVINC para 5817 e 5818
+DESDOBRAR_NOTA;1127;76476;5871;581;099.26;;Linha com nota multipla; validar se existem notas adicionais para cobrir a quantidade total
+DESDOBRAR_NOTA;1127;76511;5872;581;099.26;;Linha com nota multipla; validar se existem notas adicionais para cobrir a quantidade total
+DESDOBRAR_NOTA;1111;75639;5846;581;091.26;;Linha com nota multipla; validar se existem notas adicionais para cobrir a quantidade total
+DESDOBRAR_NOTA;1111;75624;5849;581;091.26;;Linha com nota multipla; validar se existem notas adicionais para cobrir a quantidade total
